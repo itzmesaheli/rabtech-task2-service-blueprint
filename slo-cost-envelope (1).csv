@@ -1,0 +1,4 @@
+scenario,monthly_budget_inr,availability_target,latency_p95_ms,rpo_minutes,rto_minutes,expected_users,architecture_notes,tradeoff,estimated_cost_inr
+Lean,2500,99.0,800,1440,240,500,Single region (ap-south-1); one app server; small managed database; daily backups; no load balancer,Lowest cost; a server failure causes downtime and up to 24 hours of data can be lost,2366
+Balanced,8000,99.5,500,60,60,5000,Single region; load balancer; two app servers with autoscaling; managed database with point-in-time recovery,Balanced cost and reliability; database recovery needs a restore,7505
+Resilient,25000,99.9,300,15,30,25000,Multi-AZ; load balancer; two larger app servers with autoscaling; standby database; tested backups,Higher cost for faster recovery; still no protection against a full region outage,22529
